@@ -109,6 +109,7 @@ const guias = {
         await pantalla(x, g, '/vacaciones/mi', '03-mis-vacaciones');
         const j = await entrar(b, 'jefe');
         await pantalla(j, g, '/vacaciones/seleccion/calendario', '04-calendario');
+        await pantalla(j, g, '/vacaciones/semana', '05-semana');
     },
 
     async 'dashboard-cumpleanos'(b, g) {

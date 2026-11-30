@@ -155,6 +155,15 @@ foreach ([[0, 'enviada'], [2, 'enviada'], [3, 'autorizada']] as [$n, $estado]) {
     }
 }
 
+// Semana de vacaciones: alguien sale esta semana, alguien entra y un consolidado ya generado.
+$lunes = now('America/Cancun')->startOfWeek();
+foreach ([[0, 0, 4], [1, -7, -3], [2, 2, 11]] as [$n, $desde, $hasta]) {
+    M\VacacionTramo::query()->where('periodo_id', $rol->id)->where('trimestre', 4)
+        ->where('persona_id', M\VacacionPersona::query()->where('periodo_id', $rol->id)->where('estacion_id', $tulum->id)->orderBy('orden')->skip($n)->value('id'))
+        ->update(['inicio' => $lunes->copy()->addDays($desde)->toDateString(), 'fin' => $lunes->copy()->addDays($hasta)->toDateString()]);
+}
+$crear(M\VacacionConsolidado::class, ['semana_inicio' => $lunes->toDateString(), 'ruta' => 'ejemplo.xlsx', 'nombre' => 'ejemplo.xlsx', 'salen' => 3, 'entran' => 1, 'personas' => 4]);
+
 // Insumos: catálogo, proveedores, inventario y solicitudes.
 $proveedores = collect(['Suministros del Caribe (ejemplo)', 'Ferretería Peninsular (ejemplo)'])->map(fn ($n, $k) => $crear(M\Proveedor::class, ['nombre' => $n, 'iva' => $k ? 16 : 8, 'giro' => 'Material de mantenimiento', 'ubicacion' => 'Quintana Roo']));
 $articulos = [['Cinta de aislar', 'Pieza', 28], ['Foco LED 12 W', 'Pieza', 55], ['Limpiador multiusos', 'Litro', 42], ['Guantes de trabajo', 'Par', 65], ['Brocha de 3 pulgadas', 'Pieza', 48], ['Cable calibre 12', 'Metro', 19]];
