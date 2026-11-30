@@ -6,6 +6,8 @@ En la portada del portal toca **Crear cuenta**.
 
 ![Portada del portal con el botón Crear cuenta marcado](01-portada.png)
 
+Antes de registrarte puedes leer el **Aviso de privacidad**, con el enlace que está al pie de la página.
+
 ## Llena tus datos
 
 Escribe tu nombre, tu **correo institucional** y una contraseña (dos veces).

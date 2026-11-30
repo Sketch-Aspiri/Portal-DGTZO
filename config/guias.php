@@ -26,7 +26,7 @@ return [
         'registro' => [
             'sistema' => 'portal', 'titulo' => 'Crear tu cuenta y pedir acceso',
             'resumen' => 'Regístrate, indica qué sistemas necesitas y sigue tu solicitud.',
-            'publica' => true, 'publicada' => '2026-11-25', 'actualizada' => '2026-11-27',
+            'publica' => true, 'publicada' => '2026-11-25', 'actualizada' => '2026-11-30',
         ],
         'iniciar-sesion' => [
             'sistema' => 'portal', 'titulo' => 'Iniciar sesión y recuperar la contraseña',

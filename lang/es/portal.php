@@ -433,6 +433,10 @@ return [
             'reminder' => 'Mañana',
         ],
     ],
+    'privacy' => [
+        'title' => 'Aviso de privacidad',
+        'link' => 'Aviso de privacidad',
+    ],
     'accessibility' => [
         'title' => 'Declaración de accesibilidad',
         'link' => 'Declaración de accesibilidad',

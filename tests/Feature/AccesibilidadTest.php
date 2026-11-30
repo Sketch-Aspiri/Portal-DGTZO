@@ -39,7 +39,7 @@ class AccesibilidadTest extends TestCase
 
     public function test_las_pantallas_publicas_ofrecen_el_panel_y_aplican_la_preferencia_al_cargar(): void
     {
-        foreach ([route('home'), route('login'), route('register'), route('tutorials.index'), route('accessibility')] as $url) {
+        foreach ([route('home'), route('login'), route('register'), route('tutorials.index'), route('accessibility'), route('privacy')] as $url) {
             $this->get($url)
                 ->assertOk()
                 ->assertSee('js/accesibilidad-inicial.js', false)
@@ -111,7 +111,7 @@ class AccesibilidadTest extends TestCase
 
         // Visitante.
         $publicas = [route('home'), route('login'), route('register'), route('password.request'),
-            route('password.reset', ['token' => 'abc', 'email' => 'a@ejemplo.mx']), route('tutorials.index'), route('accessibility')];
+            route('password.reset', ['token' => 'abc', 'email' => 'a@ejemplo.mx']), route('tutorials.index'), route('accessibility'), route('privacy')];
         foreach (app(CatalogoGuias::class)->todas()->filter(fn ($g) => $g->publica) as $guia) {
             $publicas[] = route('tutorials.show', $guia->slug);
         }
@@ -119,7 +119,7 @@ class AccesibilidadTest extends TestCase
 
         // Pendiente y de baja.
         $this->actingAs($sinSolicitud);
-        $this->revisarTodas('pendiente', [route('account.status'), route('tutorials.index'), route('accessibility')]);
+        $this->revisarTodas('pendiente', [route('account.status'), route('tutorials.index'), route('accessibility'), route('privacy')]);
         $this->actingAs($conSolicitud);
         $this->revisarTodas('pendiente con solicitud', [route('account.status'), route('account.status', ['editar' => 1])]);
         $this->actingAs($baja);
@@ -127,7 +127,7 @@ class AccesibilidadTest extends TestCase
 
         // Usuaria con sus sistemas.
         $comunes = [route('dashboard'), route('notifications.index'), route('calendar.index'), route('profile.edit'),
-            route('tutorials.index'), route('accessibility')];
+            route('tutorials.index'), route('accessibility'), route('privacy')];
         $this->entrar($usuaria);
         $this->revisarTodas('usuaria', $comunes);
 

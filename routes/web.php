@@ -10,6 +10,7 @@ use App\Http\Controllers\CalendarioController;
 use App\Http\Controllers\CalendarioEventoController;
 use App\Http\Controllers\LauncherController;
 use App\Http\Controllers\NotificationCenterController;
+use App\Http\Controllers\PrivacyNoticeController;
 use App\Http\Controllers\ProfileAvatarController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Push\PushSubscriptionController;
@@ -22,6 +23,8 @@ Route::view('/', 'welcome')->name('home');
 
 // Declaración de accesibilidad: pública, enlazada desde los pies de página.
 Route::get('/accesibilidad', AccessibilityStatementController::class)->name('accessibility');
+// Aviso de privacidad: público, para leerlo antes de registrarse.
+Route::get('/privacidad', PrivacyNoticeController::class)->name('privacy');
 
 // Inicio y cierre de sesión únicos: llegan por redirección desde Dashboard/Tickets; sin sesión previa ni CSRF.
 Route::prefix('ecosistema')->middleware('throttle:ecosystem-sso')->group(function () {

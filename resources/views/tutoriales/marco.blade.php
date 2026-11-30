@@ -30,7 +30,7 @@
             </main>
             <footer class="bg-brand-green py-6 text-center text-xs text-white/90">
                 {{ __('portal.system_name') }}
-                <div class="mt-2"><x-enlace-accesibilidad /></div>
+                <x-enlaces-pie class="mt-2" />
             </footer>
 
             <x-accesibilidad-base />

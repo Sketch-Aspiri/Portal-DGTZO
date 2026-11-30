@@ -59,7 +59,7 @@
                         <p class="mt-6 text-center text-xs text-gray-500">{{ __('portal.system_name') }}</p>
                     </div>
                 </main>
-                <footer class="pb-4 text-center text-xs"><x-enlace-accesibilidad class="text-brand-teal" /></footer>
+                <footer class="pb-4 text-center text-xs"><x-enlaces-pie class="text-brand-teal" /></footer>
             </div>
         </div>
 
