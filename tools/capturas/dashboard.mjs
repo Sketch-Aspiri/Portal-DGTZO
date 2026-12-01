@@ -101,15 +101,18 @@ const guias = {
         await pantalla(j, g, '/horarios/importar', '04-importar');
     },
 
-    async 'dashboard-vacaciones'(b, g) {
+    async 'dashboard-vacaciones'(b, g, ids) {
         const e = await entrar(b, 'estacion');
         await pantalla(e, g, '/vacaciones', '01-rol');
         await pantalla(e, g, '/vacaciones/seleccion', '02-revision');
+        await pantalla(e, g, `/vacaciones/seleccion/cargar/${ids.sinSeleccion}`, '06-cargar');
         const x = await entrar(b, 'personal');
         await pantalla(x, g, '/vacaciones/mi', '03-mis-vacaciones');
         const j = await entrar(b, 'jefe');
         await pantalla(j, g, '/vacaciones/seleccion/calendario', '04-calendario');
         await pantalla(j, g, '/vacaciones/semana', '05-semana');
+        const a = await entrar(b, 'admin');
+        await pantalla(a, g, '/vacaciones/seleccion', '07-visto-bueno');
     },
 
     async 'dashboard-cumpleanos'(b, g) {

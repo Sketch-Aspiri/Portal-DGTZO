@@ -140,8 +140,8 @@ return [
         ],
         'dashboard-vacaciones' => [
             'sistema' => 'dashboard', 'titulo' => 'Vacaciones',
-            'resumen' => 'Consulta el rol y la semana, elige tus periodos y revisa las selecciones.',
-            'publicada' => '2026-11-25', 'actualizada' => '2026-11-30',
+            'resumen' => 'Consulta el rol y la semana, elige tus periodos, carga los de tu estación y dale visto bueno.',
+            'publicada' => '2026-11-25', 'actualizada' => '2026-12-01',
         ],
         'dashboard-cumpleanos' => [
             'sistema' => 'dashboard', 'titulo' => 'Cumpleaños',

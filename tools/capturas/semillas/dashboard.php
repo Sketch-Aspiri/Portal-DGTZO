@@ -155,6 +155,23 @@ foreach ([[0, 'enviada'], [2, 'enviada'], [3, 'autorizada']] as [$n, $estado]) {
     }
 }
 
+// Bacalar ya mandó su selección completa y espera el visto bueno.
+$bacalar = $estaciones['Bacalar'];
+foreach ($personal->where('estacion_id', $bacalar->id)->values()->take(4) as $n => $p) {
+    $plan = $crear(M\VacacionPlan::class, [
+        'anio' => $anio + 1, 'empleado_id' => $p->id, 'estacion_id' => $bacalar->id, 'dias_correspondientes' => 20,
+        'estado' => 'enviada', 'enviada_at' => now()->subDay(),
+    ]);
+    foreach (range(1, 4) as $t) {
+        $crear(M\VacacionSeleccion::class, ['plan_id' => $plan->id, 'trimestre' => $t, 'catalogo_periodo_id' => $catalogo[$t][$n]->id]);
+    }
+}
+foreach ($personal->where('estacion_id', $bacalar->id)->values()->slice(4) as $p) {
+    $crear(M\VacacionPlan::class, ['anio' => $anio + 1, 'empleado_id' => $p->id, 'estacion_id' => $bacalar->id, 'dias_correspondientes' => 20, 'estado' => 'borrador', 'sin_vacaciones' => true]);
+}
+$crear(M\VacacionEstacionEnvio::class, ['anio' => $anio + 1, 'estacion_id' => $bacalar->id, 'estado' => 'en_edificio', 'enviada_at' => now()->subDay()]);
+$estacion->forceFill(['area' => 'jefe'])->save(); // el jefe carga a quien faltó
+
 // Semana de vacaciones: alguien sale esta semana, alguien entra y un consolidado ya generado.
 $lunes = now('America/Cancun')->startOfWeek();
 foreach ([[0, 0, 4], [1, -7, -3], [2, 2, 11]] as [$n, $desde, $hasta]) {
@@ -242,5 +259,5 @@ foreach ([['Tulum', 'borrador'], ['Bacalar', 'enviada'], ['Chetumal', 'aprobada'
 
 echo json_encode([
     'tulum' => $tulum->id, 'empleado' => $deTulum[1]->id, 'insumos' => $solicitudes, 'papeleria' => $papeleria, 'agua' => $agua, 'ptar' => $ptar,
-    'usuario' => $estacion->id, 'anio' => $anio, 'mes' => $mes,
+    'usuario' => $estacion->id, 'sinSeleccion' => $deTulum[4]->id, 'anio' => $anio, 'mes' => $mes,
 ]);
