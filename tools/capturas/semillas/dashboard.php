@@ -257,7 +257,32 @@ foreach ([['Tulum', 'borrador'], ['Bacalar', 'enviada'], ['Chetumal', 'aprobada'
     $ptar[$estado] = $r->id;
 }
 
+// Mantenimiento: equipamiento capturado y algunos reportes de falla.
+$estatus = ['operativo', 'operativo', 'operativo', 'con_fallas', 'operativo', 'no_aplica', 'fuera_servicio'];
+foreach ($estaciones->values() as $k => $e) {
+    foreach (App\Services\Mantenimiento\Catalogo::capturables() as $n => $equipo) {
+        if (($n + $k) % 11 !== 5) {
+            $crear(M\MantenimientoEstado::class, ['estacion_id' => $e->id, 'equipo' => $equipo, 'estatus' => $estatus[($n * 3 + $k) % 7], 'cantidad' => 1 + ($n % 4)]);
+        }
+    }
+}
+$fallas = [
+    ['Tulum', 'elevadores', 'extra_urgente', 'por_confirmar', 'El elevador del andén se detiene entre niveles.', 'Andén, acceso norte'],
+    ['Tulum', 'hvac', 'urgente', 'en_proceso', 'El equipo de la sala de espera no enfría.', 'Sala de espera'],
+    ['Bacalar', 'luminarias_anden', 'ordinario', 'abierto', 'Tres luminarias apagadas.', 'Andén 1'],
+];
+$reportes = [];
+foreach ($fallas as [$nombre, $equipo, $prioridad, $estado, $anomalia, $area]) {
+    $reporte = $crear(M\MantenimientoReporte::class, [
+        'estacion_id' => $estaciones[$nombre]->id, 'equipo' => $equipo, 'anomalia' => $anomalia, 'area' => $area, 'requerimiento' => 'Revisión y mantenimiento correctivo.',
+        'objetivo' => 'Dejar el equipo en servicio.', 'prioridad' => $prioridad, 'estado' => $estado, 'reportado_por' => $estacion->id,
+    ]);
+    $crear(M\MantenimientoAvance::class, ['reporte_id' => $reporte->id, 'user_id' => $estacion->id, 'texto' => 'Se avisó al personal técnico.', 'estado' => 'en_proceso']);
+    $reportes[] = $reporte->id;
+}
+
 echo json_encode([
+    'falla' => $reportes[0],
     'tulum' => $tulum->id, 'empleado' => $deTulum[1]->id, 'insumos' => $solicitudes, 'papeleria' => $papeleria, 'agua' => $agua, 'ptar' => $ptar,
     'usuario' => $estacion->id, 'sinSeleccion' => $deTulum[4]->id, 'anio' => $anio, 'mes' => $mes,
 ]);

@@ -160,6 +160,16 @@ const guias = {
         await pantalla(j, g, '/afluencia', '02-tablero');
     },
 
+    async 'dashboard-mantenimiento'(b, g, ids) {
+        const e = await entrar(b, 'estacion');
+        await pantalla(e, g, '/mantenimiento/grupos/accesos', '01-captura');
+        await pantalla(e, g, '/mantenimiento/fallas/crear?equipo=elevadores', '02-reportar');
+        await pantalla(e, g, `/mantenimiento/estaciones/${ids.tulum}`, '03-hoja');
+        const j = await entrar(b, 'jefe');
+        await pantalla(j, g, `/mantenimiento/fallas/${ids.falla}`, '04-seguimiento');
+        await pantalla(j, g, '/mantenimiento?grupo=hidrosanitario', '05-tablero');
+    },
+
     async 'dashboard-ptar'(b, g, ids) {
         const e = await entrar(b, 'estacion');
         await pantalla(e, g, `/ptar/${ids.ptar.borrador}`, '01-reporte');

@@ -21,7 +21,7 @@ class EnlacesDeAvisosTest extends TestCase
             'dashboard' => [
                 '/insumos/5', '/insumos/estaciones/3', '/insumos/cotizaciones/8', '/asistencia/captura', '/cumpleanos',
                 '/vacaciones', '/vacaciones/solicitudes', '/vacaciones/seleccion', '/vacaciones/mi',
-                '/agua/4', '/ptar/4', '/ptar/estaciones/3',
+                '/agua/4', '/ptar/4', '/ptar/estaciones/3', '/mantenimiento/fallas/4',
                 '/horarios', '/horarios/solicitudes', '/horarios/consolidados',
             ],
             'tickets' => ['/tickets/12', '/activities/9', '/chat', '/incoming-emails', '/users/7'],

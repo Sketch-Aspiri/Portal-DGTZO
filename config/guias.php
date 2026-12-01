@@ -178,10 +178,15 @@ return [
             'resumen' => 'Captura diaria de abordajes y boletos por estación.',
             'publicada' => '2026-11-25', 'actualizada' => '2026-11-27',
         ],
+        'dashboard-mantenimiento' => [
+            'sistema' => 'dashboard', 'titulo' => 'Mantenimiento',
+            'resumen' => 'Captura el equipamiento de tu estación, reporta fallas y dales seguimiento.',
+            'publicada' => '2026-12-01', 'actualizada' => '2026-12-01',
+        ],
         'dashboard-ptar' => [
             'sistema' => 'dashboard', 'titulo' => 'Reporte de estatus PTAR',
             'resumen' => 'Reporte mensual de la planta de tratamiento y sus hallazgos.',
-            'publicada' => '2026-11-25', 'actualizada' => '2026-11-27',
+            'publicada' => '2026-11-25', 'actualizada' => '2026-12-01',
         ],
         'dashboard-administracion' => [
             'sistema' => 'dashboard', 'titulo' => 'Administrar cuentas, equipos y menú',
