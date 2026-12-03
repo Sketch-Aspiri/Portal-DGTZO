@@ -27,7 +27,7 @@
             <h1 class="rise mt-2 font-heading text-3xl font-bold sm:text-4xl" style="animation-delay:.06s">{{ __('portal.launcher.'.$saludo) }}, {{ $nombre }}</h1>
             <p class="rise mt-3 max-w-2xl text-white/90" style="animation-delay:.12s">{{ __('portal.launcher.subtitle') }}</p>
             <p class="rise mt-5 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-xs font-semibold backdrop-blur" style="animation-delay:.18s">
-                <span class="h-1.5 w-1.5 rounded-full bg-brand-mint"></span>{{ trans_choice('portal.launcher.count', count($subsistemas) + 2, ['count' => count($subsistemas) + 2]) }}
+                <span class="h-1.5 w-1.5 rounded-full bg-brand-mint"></span>{{ trans_choice('portal.launcher.count', count($subsistemas) + 3, ['count' => count($subsistemas) + 3]) }}
             </p>
         </div>
     </section>
@@ -102,9 +102,9 @@
 
                 {{-- Oficios y correspondencia: sistema aparte, aún en desarrollo. Abre su sitio; no cuenta como disponible. --}}
                 <a href="{{ config('ecosistema.oficios_enlace') }}"
-                   class="rise group relative flex flex-col overflow-hidden rounded-2xl border border-dashed border-amber-400 bg-white p-6 shadow-lg shadow-brand-green/10 transition duration-300 hover:-translate-y-1 hover:border-amber-500 hover:shadow-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal"
+                   class="rise group relative flex flex-col overflow-hidden rounded-2xl border border-dashed border-amber-400 bg-white p-6 shadow-lg shadow-brand-green/10 transition duration-300 hover:-translate-y-1 hover:border-solid hover:border-brand-mint hover:shadow-xl focus:outline-none focus-visible:border-solid focus-visible:border-brand-mint focus-visible:ring-2 focus-visible:ring-brand-teal"
                    style="animation-delay: {{ 0.15 + (count($subsistemas) + 1) * 0.08 }}s">
-                    <span class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-amber-400 to-amber-300" aria-hidden="true"></span>
+                    <span class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brand-teal to-brand-mint opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100" aria-hidden="true"></span>
                     <div class="flex items-start justify-between">
                         <span class="flex h-14 w-14 items-center justify-center rounded-xl bg-gradient-to-br from-brand-teal to-brand-green text-white shadow-md shadow-brand-green/30 transition group-hover:scale-105" aria-hidden="true">
                             <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>

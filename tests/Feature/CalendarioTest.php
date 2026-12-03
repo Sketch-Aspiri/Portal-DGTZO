@@ -52,9 +52,9 @@ class CalendarioTest extends TestCase
     {
         $user = User::factory()->active()->create();
 
-        // Sin accesos a Dashboard ni Tickets, el Calendario y los Tutoriales siguen disponibles.
+        // Sin accesos a Dashboard ni Tickets, el Calendario, Oficios y los Tutoriales siguen disponibles.
         $html = $this->asVerified($user)->get(route('dashboard'))->assertOk()
-            ->assertSee('2 sistemas disponibles')->assertSee(route('calendar.index'))->getContent();
+            ->assertSee('3 sistemas disponibles')->assertSee(route('calendar.index'))->getContent();
         $this->assertStringContainsString(__('portal.launcher.available'), $html);
     }
 
@@ -72,8 +72,8 @@ class CalendarioTest extends TestCase
         $tutoriales = strpos($html, e(__('portal.tutorials.launcher_text')));
         $this->assertNotFalse($calendario);
         $this->assertTrue($calendario < $oficios && $oficios < $tutoriales);
-        // En desarrollo: no se cuenta como sistema disponible.
-        $this->assertStringContainsString('2 sistemas disponibles', $html);
+        // Oficios cuenta como un sistema más (aunque lleve la insignia «En desarrollo»).
+        $this->assertStringContainsString('3 sistemas disponibles', $html);
     }
 
     public function test_regular_users_cannot_create_edit_or_delete(): void
