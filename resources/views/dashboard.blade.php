@@ -148,7 +148,8 @@
                     </div>
                 </a>
 
-                {{-- Temayin AI: aún sin dirección; se muestra a todas las cuentas activas como próxima herramienta. --}}
+                {{-- Temayin AI: mientras no sea un sistema del catálogo (SUBSISTEMA_TEMAYIN_URL), se muestra a todas las cuentas activas como próxima herramienta. --}}
+                @unless (config('subsistemas.temayin'))
                 <div class="rise relative flex flex-col overflow-hidden rounded-2xl border border-brand-green/10 bg-gradient-to-br from-brand-green-dark via-brand-green to-brand-teal p-6 text-white shadow-lg shadow-brand-green/20"
                      style="animation-delay: {{ 0.15 + (count($subsistemas) + 3) * 0.08 }}s" role="group" aria-label="{{ __('portal.launcher.temayin_name') }}">
                     <span class="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-brand-mint/20 blur-2xl" aria-hidden="true"></span>
@@ -164,6 +165,7 @@
                     <p class="relative mt-2 flex-1 text-sm leading-relaxed text-white/85">{{ __('portal.launcher.temayin_text') }}</p>
                     <div class="relative mt-5 border-t border-white/20 pt-4 text-xs text-white/75">{{ __('portal.launcher.temayin_note') }}</div>
                 </div>
+                @endunless
             </div>
 
         {{-- Notificaciones recientes de todos los sistemas --}}

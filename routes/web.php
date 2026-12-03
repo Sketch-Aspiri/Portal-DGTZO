@@ -15,6 +15,7 @@ use App\Http\Controllers\ProfileAvatarController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Push\PushSubscriptionController;
 use App\Http\Controllers\TutorialController;
+use App\Http\Controllers\TemayinChatController;
 use App\Http\Controllers\UserApprovalController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -64,6 +65,9 @@ Route::middleware('auth')->group(function () {
 
     Route::middleware(['account.active', 'two-factor'])->group(function () {
         Route::get('/inicio', LauncherController::class)->name('dashboard');
+
+        // Pregunta del widget de Temayin a Temayin IA (servidor a servidor, con la clave de IA de la propia persona).
+        Route::post('/temayin/chat', TemayinChatController::class)->middleware('throttle:temayin-chat')->name('temayin.chat');
 
         Route::prefix('notificaciones')->name('notifications.')->group(function () {
             Route::get('/', [NotificationCenterController::class, 'index'])->name('index');

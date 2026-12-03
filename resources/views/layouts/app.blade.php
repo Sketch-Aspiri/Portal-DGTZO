@@ -27,6 +27,7 @@
             </footer>
         </div>
 
+        <x-temayin-asistente />
         <x-accesibilidad-base />
         <x-pantalla-carga />
     </body>

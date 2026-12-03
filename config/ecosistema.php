@@ -18,6 +18,8 @@ return [
         'portal' => rtrim((string) env('ECOSISTEMA_PORTAL_URL', 'https://zonaorientetm.tech'), '/'),
         // Oficios: apagado hasta definir ECOSISTEMA_OFICIOS_URL.
         ...(env('ECOSISTEMA_OFICIOS_URL') ? ['oficios' => rtrim((string) env('ECOSISTEMA_OFICIOS_URL'), '/')] : []),
+        // Temayin IA: apagado hasta definir ECOSISTEMA_TEMAYIN_URL.
+        ...(env('ECOSISTEMA_TEMAYIN_URL') ? ['temayin' => rtrim((string) env('ECOSISTEMA_TEMAYIN_URL'), '/')] : []),
     ],
 
     // Enlace de la tarjeta «Oficios» (en desarrollo) del panel. Independiente del puente: solo abre el sitio.
@@ -40,6 +42,7 @@ return [
             'dashboard' => env('PORTAL_PUENTE_SECRETO_DASHBOARD'),
             'tickets' => env('PORTAL_PUENTE_SECRETO_TICKETS'),
             'oficios' => env('PORTAL_PUENTE_SECRETO_OFICIOS'),
+            'temayin' => env('PORTAL_PUENTE_SECRETO_TEMAYIN'),
         ],
         'timeout' => 8,
         // Segundos que se guarda el catálogo (equipos, estaciones) que muestra el formulario de aprobación.
@@ -54,5 +57,18 @@ return [
         'max_kb' => (int) env('AVATAR_MAX_KB', 4096),
         'max_dimension' => 6000,
         'max_bytes_puente' => 1024 * 1024,
+    ],
+    // Temayin IA (chatbot con los manuales; cada persona usa su propia clave de IA). El widget de Temayin le pregunta por el
+    // servidor (nunca desde el navegador), firmado con TEMAYIN_PUENTE_SECRETO_PORTAL (el MISMO valor en el .env de Temayin; 32+
+    // caracteres). Sin secreto el widget no se muestra.
+    'temayin' => [
+        'url' => rtrim((string) env('ECOSISTEMA_TEMAYIN_URL', 'https://temayin.zonaorientetm.tech'), '/'),
+        'puente_url' => rtrim((string) (env('ECOSISTEMA_PUENTE_TEMAYIN_URL') ?: env('ECOSISTEMA_TEMAYIN_URL', 'https://temayin.zonaorientetm.tech')), '/'),
+        'secreto' => env('TEMAYIN_PUENTE_SECRETO_PORTAL'),
+        // Portal: de ahi salen los tutoriales que cita Temayin.
+        'portal_url' => rtrim((string) env('ECOSISTEMA_PORTAL_URL', 'https://zonaorientetm.tech'), '/'),
+        // Debe superar el tiempo que Temayin espera a la IA del proveedor (60 s).
+        'timeout' => 70,
+        'limite_por_minuto' => 6,
     ],
 ];

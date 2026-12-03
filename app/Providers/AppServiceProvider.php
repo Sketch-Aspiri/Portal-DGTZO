@@ -36,6 +36,8 @@ class AppServiceProvider extends ServiceProvider
 
         Event::listen(NotificationFailed::class, LogFailedPush::class);
 
+        // Temayin IA: cada pregunta llama a un proveedor externo (con la clave de la persona).
+        RateLimiter::for('temayin-chat', fn (Request $request) => Limit::perMinute((int) config('ecosistema.temayin.limite_por_minuto', 6))->by((string) ($request->user()?->id ?: $request->ip())));
         RateLimiter::for('register', fn (Request $request) => Limit::perHour(10)->by($request->ip()));
         RateLimiter::for('two-factor', fn (Request $request) => Limit::perMinute(10)->by((string) $request->user()?->id));
         RateLimiter::for('ecosystem-sso', fn (Request $request) => Limit::perMinute(60)->by($request->ip()));

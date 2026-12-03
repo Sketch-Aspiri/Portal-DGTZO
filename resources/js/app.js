@@ -13,6 +13,7 @@ import { selectorTema } from './tema';
 import { registrarAccesibilidad } from './accesibilidad';
 import { iniciarAccesibilidad } from './accesibilidad-base';
 import '../css/accesibilidad.css';
+import { iniciarTemayin } from './temayin';
 import { durante, mostrar, ocultar, registrar as registrarPantalla } from './pantalla-carga';
 import Alpine from 'alpinejs';
 
@@ -28,6 +29,7 @@ window.PantallaCarga = { mostrar, ocultar, durante };
 registrarPantalla(document, window);
 
 Alpine.start();
+iniciarTemayin();
 iniciarAccesibilidad(document, window);
 iniciarPausaFondo(document, window);
 iniciarConfirmaciones(document);
