@@ -16,6 +16,8 @@ return [
         'dashboard' => rtrim((string) env('ECOSISTEMA_DASHBOARD_URL', 'https://dashboard.zonaorientetm.tech'), '/'),
         'tickets' => rtrim((string) env('ECOSISTEMA_TICKETS_URL', 'https://tickets.zonaorientetm.tech'), '/'),
         'portal' => rtrim((string) env('ECOSISTEMA_PORTAL_URL', 'https://zonaorientetm.tech'), '/'),
+        // Oficios: apagado hasta definir ECOSISTEMA_OFICIOS_URL.
+        ...(env('ECOSISTEMA_OFICIOS_URL') ? ['oficios' => rtrim((string) env('ECOSISTEMA_OFICIOS_URL'), '/')] : []),
     ],
 
     // ECOSISTEMA_SSO_SECRET: el MISMO valor en los .env de los tres sistemas (32+ caracteres aleatorios).
@@ -34,6 +36,7 @@ return [
         'secretos' => [
             'dashboard' => env('PORTAL_PUENTE_SECRETO_DASHBOARD'),
             'tickets' => env('PORTAL_PUENTE_SECRETO_TICKETS'),
+            'oficios' => env('PORTAL_PUENTE_SECRETO_OFICIOS'),
         ],
         'timeout' => 8,
         // Segundos que se guarda el catálogo (equipos, estaciones) que muestra el formulario de aprobación.

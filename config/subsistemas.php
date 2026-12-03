@@ -30,4 +30,19 @@ return [
         ],
         'roles_privilegiados' => ['administrador', 'jefe_zona'],
     ],
+
+    // Oficios y correspondencia: aparece en el catalogo solo cuando se define SUBSISTEMA_OFICIOS_URL.
+    ...(env('SUBSISTEMA_OFICIOS_URL') ? ['oficios' => [
+        'nombre' => 'Oficios',
+        'descripcion' => 'Folios, turnado y seguimiento de oficios y correspondencia de la Zona Oriente.',
+        'url' => env('SUBSISTEMA_OFICIOS_URL'),
+        'roles' => [
+            'jefe_zona' => 'Jefe de Zona',
+            'administrador' => 'Administrador',
+            'edificio' => 'Edificio',
+            'estacion' => 'Estación',
+            'personal' => 'Personal',
+        ],
+        'roles_privilegiados' => ['jefe_zona', 'administrador', 'edificio'],
+    ]] : []),
 ];

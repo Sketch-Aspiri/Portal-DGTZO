@@ -124,6 +124,7 @@ final class SubsystemGateway
         return match ($subsystem) {
             'tickets' => ['team_ids' => $context['team_ids'] ?? [], 'coordination_ids' => $context['coordination_ids'] ?? []]
                 + (isset($context['estacion'], $context['area']) ? ['estacion' => $context['estacion'], 'area' => $context['area']] : []),
+            'oficios' => ['estacion_id' => $context['estacion_id'] ?? null],
             'dashboard' => ['estacion_id' => $context['estacion_id'] ?? null]
                 + (isset($context['area']) ? ['area' => $context['area']] : []),
             default => [],
