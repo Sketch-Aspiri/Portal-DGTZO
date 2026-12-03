@@ -20,6 +20,7 @@ return [
         'portal' => 'Portal',
         'tickets' => 'Tickets',
         'dashboard' => 'Dashboard',
+        'temayin' => 'Temayin IA',
     ],
 
     'guias' => [
@@ -192,6 +193,11 @@ return [
             'sistema' => 'dashboard', 'titulo' => 'Administrar cuentas, equipos y menú',
             'resumen' => 'Cuentas del Dashboard, equipos por estación y secciones del menú.',
             'roles' => ['jefe_zona', 'administrador'], 'publicada' => '2026-11-25', 'actualizada' => '2026-11-27',
+        ],
+        'temayin' => [
+            'sistema' => 'temayin', 'titulo' => 'Temayin IA: pregunta con tus manuales',
+            'resumen' => 'Configura tu propia clave de IA y pregunta desde cualquier sistema.',
+            'publicada' => '2026-12-03',
         ],
     ],
 ];
