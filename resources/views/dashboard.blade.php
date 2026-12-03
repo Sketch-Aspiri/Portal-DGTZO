@@ -11,6 +11,8 @@
         $iconos = [
             'dashboard' => '<path d="M4 20V10m6 10V4m6 16v-7m4 7H2"/>',
             'tickets' => '<path d="M3 9a2 2 0 012-2h14a2 2 0 012 2v1.5a1.5 1.5 0 000 3V15a2 2 0 01-2 2H5a2 2 0 01-2-2v-1.5a1.5 1.5 0 000-3V9z"/><path d="M14 7v10" stroke-dasharray="2 2"/>',
+            // Jaguar de Temayin IA.
+            'temayin' => '<path d="M4.2 9.2L5 3.8l4.6 2.5q2.4-.6 4.8 0L19 3.8l.8 5.4c.9 3.4-.3 6.3-2.6 8.6-1.4 1.4-3.2 2.4-5.2 2.4s-3.8-1-5.2-2.4C4.5 15.5 3.3 12.6 4.2 9.2z"/><path d="M10.2 14.2h3.6L12 16z"/><path d="M12 16v1.2M10.2 17.8c1 .7 2.6.7 3.6 0"/><path d="M7.6 10.6l2 .5M16.4 10.6l-2 .5"/><g fill="currentColor" stroke="none"><circle cx="12" cy="7.6" r=".55"/><circle cx="7" cy="13.2" r=".5"/><circle cx="17" cy="13.2" r=".5"/><circle cx="8.6" cy="8.2" r=".4"/><circle cx="15.4" cy="8.2" r=".4"/></g>',
         ];
     @endphp
 
@@ -155,7 +157,7 @@
                     <span class="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-brand-mint/20 blur-2xl" aria-hidden="true"></span>
                     <div class="relative flex items-start justify-between">
                         <span class="flex h-14 w-14 items-center justify-center rounded-xl bg-white/15 ring-1 ring-white/30 backdrop-blur" aria-hidden="true">
-                            <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4L12 3z"/><path d="M18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9L18 15z"/></svg>
+                            <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{!! $iconos['temayin'] !!}</svg>
                         </span>
                         <span class="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 text-xs font-semibold ring-1 ring-white/25">
                             <span class="h-1.5 w-1.5 rounded-full bg-amber-300"></span>{{ __('portal.launcher.coming_soon') }}
