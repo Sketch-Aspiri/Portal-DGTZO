@@ -145,6 +145,7 @@ class ApproveUserRequest extends FormRequest
         return match ($key) {
             'tickets' => $this->ticketsContext($validator, $roleInfo, $data, $catalog),
             'dashboard' => $this->dashboardContext($validator, $roleInfo, $data, $catalog),
+            'oficios' => $this->oficiosContext($validator, $roleInfo, $data, $catalog),
             default => [],
         };
     }
@@ -240,6 +241,31 @@ class ApproveUserRequest extends FormRequest
         }
 
         return $context;
+    }
+
+    /**
+     * Oficios: solo el rol Estación necesita estación (la del catálogo vivo).
+     *
+     * @param  array<string, mixed>  $roleInfo
+     * @param  array<string, mixed>  $data
+     * @param  array<string, mixed>  $catalog
+     * @return array<string, mixed>|null
+     */
+    private function oficiosContext(Validator $validator, array $roleInfo, array $data, array $catalog): ?array
+    {
+        if (($roleInfo['requiere_estacion'] ?? false) !== true) {
+            return ['estacion_id' => null];
+        }
+
+        $station = (int) ($data['estacion_id'] ?? 0);
+
+        if (collect((array) ($catalog['estaciones'] ?? []))->firstWhere('id', $station) === null) {
+            $validator->errors()->add('accesos.oficios.estacion_id', __('portal.choose_station'));
+
+            return null;
+        }
+
+        return ['estacion_id' => $station];
     }
 
     /**

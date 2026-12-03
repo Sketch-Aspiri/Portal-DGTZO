@@ -69,6 +69,18 @@
                     @endforeach
                     <x-input-error :messages="$errors->get('accesos.tickets.coordination_ids')" class="mt-1" />
                 </fieldset>
+            @elseif ($clave === 'oficios')
+                <div>
+                    <x-input-label :for="$pid.'estacion-oficios'" :value="__('portal.approvals.station')" />
+                    <select id="{{ $pid }}estacion-oficios" name="accesos[oficios][estacion_id]" class="mt-1 block w-full rounded-md border-gray-300 text-sm">
+                        <option value="">—</option>
+                        @foreach ($cat['estaciones'] ?? [] as $estacion)
+                            <option value="{{ $estacion['id'] }}" @selected((int) old('accesos.oficios.estacion_id', $pref['estacion_id'] ?? 0) === $estacion['id'])>{{ $estacion['nombre'] }}</option>
+                        @endforeach
+                    </select>
+                    <p class="mt-1 text-xs text-gray-500">{{ __('portal.approvals.station_help') }}</p>
+                    <x-input-error :messages="$errors->get('accesos.oficios.estacion_id')" class="mt-1" />
+                </div>
             @elseif ($clave === 'dashboard')
                 <div>
                     <x-input-label :for="$pid.'estacion-dashboard'" :value="__('portal.approvals.station')" />
