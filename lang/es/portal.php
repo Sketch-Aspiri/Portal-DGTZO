@@ -121,7 +121,7 @@ return [
     'no_subteam' => 'No existe un subequipo de Tickets para esa estación y área.',
     'access_granted' => 'Acceso registrado. La cuenta se crea en el sistema en unos segundos.',
     'already_has_access' => 'Esa persona ya tiene acceso a ese sistema.',
-    'cannot_self_grant' => 'No puedes darte acceso a ti mismo: pídele a otro administrador.',
+    'cannot_self_grant' => 'Solo un administrador del portal puede darse acceso a sí mismo: pídeselo a un administrador.',
     'not_active' => 'Solo se da acceso a cuentas activas.',
     'not_retryable' => 'Este acceso no se puede reintentar.',
     'retrying' => 'Reintentando la creación de la cuenta.',

@@ -70,7 +70,8 @@ class UserApprovalService
     /**
      * Da acceso a otros subsistemas a una cuenta YA activa (la cuenta en cada uno se crea en cola, como al aprobar).
      * Solo agrega: cambiar el rol o quitar un acceso no se sincroniza con el subsistema, así que no se ofrece.
-     * Nadie se da acceso a sí mismo: un administrador no amplía su propio alcance.
+     * Solo un administrador del portal puede darse acceso a sí mismo (queda en la bitácora como `self_grant`); el
+     * jefe de zona y los demás aprobadores no amplían su propio alcance.
      *
      * @param  array<string, array{rol: string, contexto: array<string, mixed>}>  $accesos
      */
@@ -83,7 +84,9 @@ class UserApprovalService
                 throw new BusinessRuleException(__('portal.cannot_approve'));
             }
 
-            if ($fresh->is($actor)) {
+            $selfGrant = $fresh->is($actor);
+
+            if ($selfGrant && $actor->portal_role !== PortalRole::Administrador) {
                 throw new BusinessRuleException(__('portal.cannot_self_grant'));
             }
 
@@ -117,7 +120,10 @@ class UserApprovalService
             }
 
             activity('auth')->performedOn($fresh)->causedBy($actor)->event('access_granted')
-                ->withProperties(['accesos' => array_map(fn (array $d): array => ['rol' => $d['rol'], 'contexto' => $d['contexto']], $accesos)])
+                ->withProperties([
+                    'accesos' => array_map(fn (array $d): array => ['rol' => $d['rol'], 'contexto' => $d['contexto']], $accesos),
+                    'self_grant' => $selfGrant,
+                ])
                 ->log('access_granted');
 
             return $ids;

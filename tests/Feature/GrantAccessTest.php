@@ -71,15 +71,40 @@ class GrantAccessTest extends TestCase
         $this->assertArrayHasKey('dashboard', $target->subsistemasAccesibles());
     }
 
-    public function test_nobody_can_give_themselves_access(): void
+    public function test_only_a_portal_administrator_can_give_themselves_access(): void
+    {
+        // El jefe de zona aprueba cuentas pero no amplía su propio alcance.
+        $jefe = User::factory()->jefeZona()->create();
+
+        $this->grant($jefe, $jefe, ['tickets' => ['activo' => 1, 'rol' => 'empleado', 'team_ids' => [1]]])->assertSessionHasErrors('business');
+        $this->assertDatabaseCount('usuario_subsistema', 0);
+        $this->asVerified($jefe)->get("/usuarios/{$jefe->id}")->assertOk()->assertDontSee(__('portal.approvals.add_access_button'));
+    }
+
+    public function test_a_portal_administrator_can_add_systems_to_their_own_account_and_it_is_audited(): void
     {
         $admin = User::factory()->administrador()->create();
 
-        $this->grant($admin, $admin, ['tickets' => ['activo' => 1, 'rol' => 'administrador']])->assertSessionHasErrors('business');
-        $this->assertDatabaseCount('usuario_subsistema', 0);
+        $this->asVerified($admin)->get("/usuarios/{$admin->id}")->assertOk()->assertSee(__('portal.approvals.add_access_button'));
 
-        // Y la pantalla no ofrece el formulario en la propia cuenta.
-        $this->asVerified($admin)->get("/usuarios/{$admin->id}")->assertOk()->assertDontSee(__('portal.approvals.add_access_button'));
+        $this->grant($admin, $admin, ['tickets' => ['activo' => 1, 'rol' => 'administrador']])
+            ->assertRedirect(route('users.show', $admin));
+
+        $access = UsuarioSubsistema::where('user_id', $admin->id)->firstOrFail();
+        $this->assertSame('administrador', $access->rol);
+        $this->assertSame('ok', $access->aprovisionamiento);
+        $this->assertDatabaseHas('activity_log', ['event' => 'access_granted', 'causer_id' => $admin->id, 'subject_id' => $admin->id]);
+        $this->assertTrue((bool) \Spatie\Activitylog\Models\Activity::where('event', 'access_granted')->latest('id')->first()->properties['self_grant']);
+    }
+
+    public function test_the_self_grant_still_only_adds_systems_the_account_does_not_have(): void
+    {
+        $admin = User::factory()->administrador()->create();
+        $admin->accesos()->create(['subsistema' => 'tickets', 'rol' => 'administrador']);
+
+        $this->grant($admin, $admin, ['tickets' => ['activo' => 1, 'rol' => 'administrador']])
+            ->assertSessionHasErrors(); // «Esa persona ya tiene acceso a ese sistema»
+        $this->assertDatabaseCount('usuario_subsistema', 1);
     }
 
     public function test_it_only_adds_systems_the_person_does_not_have_yet(): void

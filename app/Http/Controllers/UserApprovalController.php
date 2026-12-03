@@ -55,8 +55,9 @@ class UserApprovalController extends Controller
         $user->load('accesos', 'solicitudAcceso');
         $pending = $user->status === UserStatus::Pending;
 
-        // Dar acceso a una cuenta activa: solo a otra persona y solo a los sistemas que aún no tiene.
-        $canGrant = $user->status === UserStatus::Active && ! $request->user()->is($user);
+        // Dar acceso a una cuenta activa, solo a los sistemas que aún no tiene. A uno mismo, solo un administrador del portal.
+        $canGrant = $user->status === UserStatus::Active
+            && (! $request->user()->is($user) || $request->user()->portal_role === PortalRole::Administrador);
         $missing = array_values(array_diff(Subsistemas::claves(), $user->accesos->pluck('subsistema')->all()));
 
         // Gestionar (editar/quitar accesos, dar de baja o reactivar): solo aprobadores, nunca la propia cuenta, y las
