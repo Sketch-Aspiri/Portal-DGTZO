@@ -47,7 +47,7 @@ final class SubsystemGateway
             'role' => $access->rol,
         ];
 
-        $body += $this->contextBody($access->subsistema, $context);
+        $body += $this->contextBody($access->subsistema, $context, $user);
 
         $response = $this->bridge->send($access->subsistema, 'POST', '/interno/portal/cuentas', body: $body);
 
@@ -83,7 +83,7 @@ final class SubsystemGateway
         $body = match ($accion) {
             UsuarioSubsistema::ACCION_REVOCAR, UsuarioSubsistema::ACCION_DESACTIVAR => ['estado' => 'inactivo'],
             UsuarioSubsistema::ACCION_REACTIVAR => ['estado' => 'activo'],
-            default => ['estado' => 'activo', 'role' => $access->rol] + $this->contextBody($access->subsistema, (array) $access->contexto),
+            default => ['estado' => 'activo', 'role' => $access->rol] + $this->contextBody($access->subsistema, (array) $access->contexto, $user),
         };
 
         $response = $this->bridge->send($access->subsistema, 'PUT', '/interno/portal/cuentas/'.$user->portal_user_id, body: $body);
@@ -119,9 +119,14 @@ final class SubsystemGateway
      * @param  array<string, mixed>  $context
      * @return array<string, mixed>
      */
-    private function contextBody(string $subsystem, array $context): array
+    private function contextBody(string $subsystem, array $context, ?User $user = null): array
     {
         return match ($subsystem) {
+            // Temayin filtra los manuales segun lo que la persona puede ver: su rol del portal y su rol en cada sistema.
+            'temayin' => $user === null ? [] : [
+                'portal_role' => $user->portal_role->value,
+                'accesos' => $user->accesos()->get()->where('subsistema', '!=', 'temayin')->pluck('rol', 'subsistema')->all(),
+            ],
             'tickets' => ['team_ids' => $context['team_ids'] ?? [], 'coordination_ids' => $context['coordination_ids'] ?? []]
                 + (isset($context['estacion'], $context['area']) ? ['estacion' => $context['estacion'], 'area' => $context['area']] : []),
             'oficios' => ['estacion_id' => $context['estacion_id'] ?? null],

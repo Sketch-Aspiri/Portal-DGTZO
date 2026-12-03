@@ -45,4 +45,16 @@ return [
         ],
         'roles_privilegiados' => ['jefe_zona', 'administrador', 'edificio'],
     ]] : []),
+
+    // Temayin IA (chatbot con los manuales): aparece en el catalogo solo cuando se define SUBSISTEMA_TEMAYIN_URL.
+    ...(env('SUBSISTEMA_TEMAYIN_URL') ? ['temayin' => [
+        'nombre' => 'Temayin IA',
+        'descripcion' => 'Asistente con los manuales de los sistemas; usa tu propia clave de IA.',
+        'url' => env('SUBSISTEMA_TEMAYIN_URL'),
+        'roles' => [
+            'usuario' => 'Usuario',
+            'administrador' => 'Administrador',
+        ],
+        'roles_privilegiados' => ['administrador'],
+    ]] : []),
 ];

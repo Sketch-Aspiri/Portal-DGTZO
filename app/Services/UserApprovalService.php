@@ -119,6 +119,8 @@ class UserApprovalService
                 $ids[] = $access->id;
             }
 
+            $this->refrescarTemayin($fresh, $ids);
+
             activity('auth')->performedOn($fresh)->causedBy($actor)->event('access_granted')
                 ->withProperties([
                     'accesos' => array_map(fn (array $d): array => ['rol' => $d['rol'], 'contexto' => $d['contexto']], $accesos),
@@ -199,7 +201,7 @@ class UserApprovalService
      */
     public function changeAccess(User $target, User $actor, string $subsistema, array $datos): void
     {
-        $id = DB::transaction(function () use ($target, $actor, $subsistema, $datos): int {
+        $id = DB::transaction(function () use ($target, $actor, $subsistema, $datos): array {
             [$fresh, $access] = $this->lockedAccess($target, $actor, $subsistema);
 
             $before = ['rol' => $access->rol, 'contexto' => $access->contexto];
@@ -215,16 +217,19 @@ class UserApprovalService
             activity('auth')->performedOn($fresh)->causedBy($actor)->event('access_changed')
                 ->withProperties(['subsistema' => $subsistema, 'antes' => $before, 'despues' => $datos])->log('access_changed');
 
-            return $access->id;
+            $ids = [$access->id];
+            $this->refrescarTemayin($fresh, $ids);
+
+            return $ids;
         });
 
-        $this->dispatchFor([$id]);
+        $this->dispatchFor($id);
     }
 
     /** Quita el acceso a un subsistema: la cuenta de alla se desactiva (no se borra) y deja de aparecer aqui. */
     public function revokeAccess(User $target, User $actor, string $subsistema): void
     {
-        $id = DB::transaction(function () use ($target, $actor, $subsistema): int {
+        $id = DB::transaction(function () use ($target, $actor, $subsistema): array {
             [$fresh, $access] = $this->lockedAccess($target, $actor, $subsistema);
 
             $access->forceFill([
@@ -235,10 +240,13 @@ class UserApprovalService
             activity('auth')->performedOn($fresh)->causedBy($actor)->event('access_revoked')
                 ->withProperties(['subsistema' => $subsistema, 'rol' => $access->rol])->log('access_revoked');
 
-            return $access->id;
+            $ids = [$access->id];
+            $this->refrescarTemayin($fresh, $ids);
+
+            return $ids;
         });
 
-        $this->dispatchFor([$id]);
+        $this->dispatchFor($id);
     }
 
     /** Da de baja la cuenta: pierde el portal y queda desactivada en cada sistema (los datos se conservan). */
@@ -396,6 +404,27 @@ class UserApprovalService
 
             $access->accion_pendiente !== null ? SyncAccess::dispatch($id) : ProvisionAccess::dispatch($id);
         }
+    }
+
+    /**
+     * Temayin decide que manuales ve cada persona segun sus accesos a los demas sistemas: cuando cambian, se le avisa.
+     * Solo si ya tiene cuenta alla (si no, el alta lleva los accesos vigentes).
+     *
+     * @param  list<int>  $ids  Se le agrega el acceso de Temayin que quedo por actualizar.
+     */
+    private function refrescarTemayin(User $user, array &$ids): void
+    {
+        $access = $user->accesos()->where('subsistema', 'temayin')->first();
+
+        if ($access === null || in_array($access->id, $ids, true) || $access->aprovisionado_at === null) {
+            return;
+        }
+
+        $access->forceFill([
+            'aprovisionamiento' => UsuarioSubsistema::PENDIENTE, 'intentos' => 0, 'ultimo_error' => null,
+            'accion_pendiente' => UsuarioSubsistema::ACCION_ACTUALIZAR,
+        ])->save();
+        $ids[] = $access->id;
     }
 
     /** Reintento manual de un acceso que quedó en error. */
