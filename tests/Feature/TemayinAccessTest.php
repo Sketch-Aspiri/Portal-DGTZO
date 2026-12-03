@@ -99,4 +99,16 @@ class TemayinAccessTest extends TestCase
 
         Http::assertNotSent(fn (Request $q): bool => str_contains($q->url(), 'temayin.test/interno/portal/cuentas'));
     }
+
+    public function test_las_tarjetas_salen_en_el_orden_del_catalogo_aunque_los_accesos_se_den_en_otro(): void
+    {
+        $persona = User::factory()->active()->create();
+        foreach (['temayin' => 'usuario', 'tickets' => 'empleado', 'dashboard' => 'empleado'] as $sistema => $rol) {
+            $persona->todosLosAccesos()->create(['subsistema' => $sistema, 'rol' => $rol, 'contexto' => []]);
+        }
+
+        $claves = array_keys($persona->fresh()->subsistemasAccesibles());
+
+        $this->assertSame(['dashboard', 'tickets', 'temayin'], $claves);
+    }
 }

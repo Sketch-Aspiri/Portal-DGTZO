@@ -116,12 +116,13 @@ class User extends Authenticatable
      */
     public function subsistemasAccesibles(): array
     {
-        $catalogo = Subsistemas::todos();
+        $roles = $this->accesos->pluck('rol', 'subsistema');
         $resultado = [];
 
-        foreach ($this->accesos as $acceso) {
-            if (isset($catalogo[$acceso->subsistema])) {
-                $resultado[$acceso->subsistema] = $catalogo[$acceso->subsistema] + ['rol_asignado' => $acceso->rol];
+        // En el orden del catalogo (no en el que se dieron los accesos): Dashboard, Tickets, Oficios, Temayin.
+        foreach (Subsistemas::todos() as $clave => $sistema) {
+            if ($roles->has($clave)) {
+                $resultado[$clave] = $sistema + ['rol_asignado' => $roles[$clave]];
             }
         }
 
