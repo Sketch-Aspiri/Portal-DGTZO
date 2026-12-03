@@ -86,6 +86,24 @@ class OficiosAccessTest extends TestCase
         $this->assertNull(UsuarioSubsistema::where('user_id', $target->id)->firstOrFail()->contexto['estacion_id']);
     }
 
+    public function test_el_asistente_de_solicitud_sigue_funcionando_con_oficios_activo(): void
+    {
+        \Illuminate\Support\Facades\Notification::fake();
+        User::factory()->jefeZona()->create();
+        $user = User::factory()->create();
+
+        $this->actingAs($user)->get('/cuenta')->assertOk()
+            ->assertSee(__('portal.access_request.title'))->assertSee('Soporte TI')->assertSee('Oficios');
+
+        $this->actingAs($user)->put('/cuenta/solicitud', [
+            'puesto' => 'Auxiliar', 'ubicacion' => 'Estación Tulum', 'telefono' => '984 123 4567',
+            'funciones' => 'Registro de oficios de la estación.',
+            'accesos' => ['oficios' => ['activo' => 1, 'rol' => 'personal']],
+        ])->assertRedirect(route('account.status'));
+
+        $this->assertSame('personal', \App\Models\SolicitudAcceso::where('user_id', $user->id)->firstOrFail()->accesos['oficios']['rol']);
+    }
+
     public function test_la_pantalla_de_aprobacion_ofrece_las_estaciones_de_oficios(): void
     {
         $admin = User::factory()->administrador()->create();
