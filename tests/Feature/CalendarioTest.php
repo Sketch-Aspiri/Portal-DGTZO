@@ -58,6 +58,24 @@ class CalendarioTest extends TestCase
         $this->assertStringContainsString(__('portal.launcher.available'), $html);
     }
 
+    public function test_the_launcher_shows_oficios_in_development_between_calendar_and_tutorials(): void
+    {
+        $user = User::factory()->active()->create();
+
+        $html = $this->asVerified($user)->get(route('dashboard'))->assertOk()
+            ->assertSee(__('portal.launcher.in_development'))
+            ->assertSee(config('ecosistema.oficios_enlace'))->getContent();
+
+        // Se ubican por el texto de cada tarjeta (el menú ya trae enlaces a Tutoriales antes de las tarjetas).
+        $calendario = strpos($html, e(__('portal.calendar.launcher_text')));
+        $oficios = strpos($html, e(__('portal.launcher.oficios_text')));
+        $tutoriales = strpos($html, e(__('portal.tutorials.launcher_text')));
+        $this->assertNotFalse($calendario);
+        $this->assertTrue($calendario < $oficios && $oficios < $tutoriales);
+        // En desarrollo: no se cuenta como sistema disponible.
+        $this->assertStringContainsString('2 sistemas disponibles', $html);
+    }
+
     public function test_regular_users_cannot_create_edit_or_delete(): void
     {
         $user = User::factory()->active()->create();

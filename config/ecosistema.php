@@ -20,6 +20,9 @@ return [
         ...(env('ECOSISTEMA_OFICIOS_URL') ? ['oficios' => rtrim((string) env('ECOSISTEMA_OFICIOS_URL'), '/')] : []),
     ],
 
+    // Enlace de la tarjeta «Oficios» (en desarrollo) del panel. Independiente del puente: solo abre el sitio.
+    'oficios_enlace' => rtrim((string) env('PORTAL_OFICIOS_URL', 'https://oficios.zonaorientetm.tech'), '/'),
+
     // ECOSISTEMA_SSO_SECRET: el MISMO valor en los .env de los tres sistemas (32+ caracteres aleatorios).
     // Sin él, cada sistema pide su propio login.
     'sso' => [
